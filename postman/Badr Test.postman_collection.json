@@ -1,0 +1,157 @@
+{
+	"info": {
+		"_postman_id": "d91fa170-e6ac-491f-972d-c8cb5b724a5b",
+		"name": "Badr Test",
+		"description": "link for DICOM file: link: [https://www.rubomedical.com/dicom_files/dicom_viewer_0002.zip](https://www.rubomedical.com/dicom_files/dicom_viewer_0002.zip)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21809376"
+	},
+	"item": [
+		{
+			"name": "Upload DICOM",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"if (pm.response.code === 200) {",
+							"    var jsonData = pm.response.json();",
+							"    if (jsonData.uploaded_files && jsonData.uploaded_files.length > 0) {",
+							"        var studyInstanceUid = jsonData.uploaded_files[0].study_instance_uid;",
+							"        if (studyInstanceUid) {",
+							"            pm.collectionVariables.set('study_instance_uid', studyInstanceUid);",
+							"        }",
+							"    }",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "files",
+							"type": "file",
+							"src": "/E:/Code/2.temp-project/bard-test/postman/0002.DCM"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{host}}/dicom/upload",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"dicom",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Search DICOM",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8000/dicom/search?patient_id=556342B&modality=XA&study_date=19941013",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"dicom",
+						"search"
+					],
+					"query": [
+						{
+							"key": "patient_id",
+							"value": "556342B"
+						},
+						{
+							"key": "modality",
+							"value": "XA"
+						},
+						{
+							"key": "study_date",
+							"value": "19941013"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Download DICOM",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{host}}/dicom/download/{{study_instance_uid}}",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"dicom",
+						"download",
+						"{{study_instance_uid}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "host",
+			"value": ""
+		},
+		{
+			"key": "study_instance_uid",
+			"value": ""
+		}
+	]
+}
