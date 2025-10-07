@@ -25,5 +25,5 @@ def is_dicom_file(file_path: str) -> bool:
     try:
         pydicom.dcmread(file_path)
         return True
-    except:
+    except Exception:
         return False

@@ -46,7 +46,7 @@ async def upload_dicom_files(
             file_path = os.path.join(STORAGE_DIR, file.filename)
             
             # Save the uploaded file to storage
-            with open(file_path, "wb") as buffer:
+            async with aiofiles.open(file_path, "wb") as buffer:
                 shutil.copyfileobj(file.file, buffer)
             
             # Validate if it's a valid DICOM file
@@ -151,7 +151,7 @@ async def download_study(
     if not studies:
         raise HTTPException(status_code=404, detail="Study not found")
     
-    with tempfile.NamedTemporaryFile(delete=False, suffix='.zip') as tmp_file:
+    tmp_file = await aiofiles.tempfile.NamedTemporaryFile(delete=False, suffix='.zip')
         with zipfile.ZipFile(tmp_file.name, 'w') as zip_file:
             for study in studies:
                 if os.path.exists(study.file_path):
